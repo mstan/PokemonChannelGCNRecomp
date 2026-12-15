@@ -76,6 +76,27 @@ def after_dol(output, profile, options):
     edit_body(output, '800359C4', display)
     # The solid fade uses the whole display, including the margins.
     wrap_bodies(output, {
+        # Model draws in the foreground and HUD lists. Resolve the immutable
+        # descriptor through the live model, since instances change on load.
+        '0x80075E18': ("""    extern u32 dr_native_ui_view_begin(DrNativeCpu*, float, float);
+    extern void dr_native_ui_view_end(DrNativeCpu*, u32);
+    u32 cover = UINT32_MAX;
+    if (cpu->lr == 0x80036A58u || cpu->lr == 0x80036A78u || cpu->lr == 0x8002B124u) {
+        const u32 model = dr_native_memory_read(cpu, mem, cpu->gpr[3]+0x5cu, 4, true, cpu->work);
+        if (model) {
+            const u32 desc = dr_native_memory_read(cpu, mem, model+8u, 4, true, cpu->work);
+            switch (desc) {
+            case 0x801C5E78u: /* cinematic bars */
+            case 0x8016963Cu: /* black fade */
+            case 0x801697C0u: /* white fade */
+            case 0x80169884u: /* ball wipe */
+            case 0x80169948u: /* iris wipe */
+            case 0x801699ECu: /* line wipe */
+                cover = dr_native_ui_view_begin(cpu, 1.f, 0.f);
+                break;
+            }
+        }
+    }""", "dr_native_ui_view_end(cpu, cover);"),
         '0x800AC3B4': ("""    extern u32 dr_native_ui_view_begin(DrNativeCpu*, float, float);
     extern void dr_native_ui_view_end(DrNativeCpu*, u32);
     const u32 cover = dr_native_ui_view_begin(cpu, 1.f, 0.f);""",
