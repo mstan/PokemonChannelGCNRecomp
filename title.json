@@ -13,13 +13,14 @@
     "profile_name": "PokemonChannel",
     "players": 1,
     "native_fps": 60,
-    "internal_scale": 1,
-    "interpolation_fps": 60,
-    "widescreen": false,
+    "internal_scale": 2,
+    "interpolation_fps": 120,
+    "widescreen": true,
     "receipt": "integrated-title/build.json"
   },
   "build": {
     "recipe": "function-native",
+    "hooks": "runtime/hooks.py",
     "selections": {
       "firmware_cpu": "module"
     },

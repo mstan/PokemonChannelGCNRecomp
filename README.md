@@ -4,6 +4,19 @@ This GCNLLR title profile supports the USA GameCube disc (GPAE01, revision 0)
 with one GameCube controller. Use the original disc image and GameCube IPL.
 Keep the original disc unchanged. Native saves belong to the selected profile.
 
+## Display options
+
+In Mods, choose **Fit to screen** or a fixed 16:9, 21:9 or 32:9 frame.
+Switch Widescreen off for the original framing. The 3D camera shows more
+at the sides. Interactive overlays and the pointer share a centered play
+area so the original controls still target the displayed buttons. TV
+programs keep their original proportions.
+
+Internal resolution starts at 2× and can be changed from 1× to 4×.
+The 120 fps presentation option adds intermediate frames. Select the
+native rate to disable interpolation. The game still controls the timing
+of the room, menus and TV programs.
+
 ## Developer build
 
 Initialize the submodules recursively. From this directory, use the shared
