@@ -19,13 +19,14 @@ def edit_body(output, address, edit):
 
 def projection(function):
     # The camera dispatcher saves its caller at SP+0x154 (800F24AC).
+    # The projection argument points to SP+0x2c (800F2860).
     # Only its call from the final world pass at 800368DC is widescreen.
     # In particular the TV renders another 3D scene into a texture first.
     setup = """    extern float dr_native_ui_view_pixel_aspect(u32, u32);
     float channel_scale = 1.f;
-    if (cpu->lr == 0x800F260Cu && cpu->gpr[4] == 0) {
+    if (cpu->lr == 0x800F2868u && cpu->gpr[4] == 0) {
         const float ratio = dr_native_ui_view_pixel_aspect(640, 480);
-        if (ratio > 1.f && dr_native_memory_read(cpu, mem, cpu->gpr[1]+0x154u, 4, true, cpu->work) == 0x800368E0u)
+        if (ratio > 1.f && dr_native_memory_read(cpu, mem, cpu->gpr[3]+0x128u, 4, true, cpu->work) == 0x800368E0u)
             channel_scale = 1.f / ratio;
     }
 """
