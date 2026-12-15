@@ -1,30 +1,36 @@
 # SPDX-License-Identifier: MIT
-"""Presentation bindings for the USA revision 0 executable."""
+"""Display passes in the GPAE01 revision 0 executable."""
 
 from native_hook_codegen import wrap_bodies
 
 
-def after_dol(output, profile, options):
-    # GXSetProjection writes the first two XF coefficients at 800E546C
-    # and 800E5474. Change only what reaches GX. The game uses the original
-    # camera matrix for picking, in the same coordinates as the 2D cursor.
-    body = 'static void dr_native_body_800E53F4(DrNativeCpu* cpu, u8* mem) {\n'
+def edit_body(output, address, edit):
+    header = f'static void dr_native_body_{address}(DrNativeCpu* cpu, u8* mem) {{\n'
     paths = [p for p in output.glob('native_[0-9]*.c')
-             if body in p.read_text(encoding='utf-8')]
+             if header in p.read_text(encoding='utf-8')]
     if len(paths) != 1:
-        raise ValueError('Expected one GPAE01 GXSetProjection body')
+        raise ValueError('Expected one native body for ' + address)
     path = paths[0]
-    before, function = path.read_text(encoding='utf-8').split(body)
+    before, function = path.read_text(encoding='utf-8').split(header)
     function, after = function.split('\n}\n', 1)
-    # A new submission always derives its view from the current field, even
-    # immediately after pause or a scene change. No saved matrix or mode.
+    path.write_text(before + header + edit(function) + '\n}\n' + after,
+                    encoding='utf-8', newline='\n')
+
+
+def projection(function):
+    # The camera dispatcher saves its caller at SP+0x154 (800F24AC).
+    # Only its call from the final world pass at 800368DC is widescreen.
+    # In particular the TV renders another 3D scene into a texture first.
     setup = """    extern float dr_native_ui_view_pixel_aspect(u32, u32);
-    const float channel_ratio = dr_native_ui_view_pixel_aspect(640, 480);
-    const bool channel_video = cpu->lr == 0x80027AACu;
-    const bool channel_sprite = cpu->lr == 0x800A1A60u;
-    const float channel_scale = (channel_video || channel_sprite || channel_ratio <= 1.f)
-        ? 1.f : 1.f / channel_ratio;
+    float channel_scale = 1.f;
+    if (cpu->lr == 0x800F260Cu && cpu->gpr[4] == 0) {
+        const float ratio = dr_native_ui_view_pixel_aspect(640, 480);
+        if (ratio > 1.f && dr_native_memory_read(cpu, mem, cpu->gpr[1]+0x154u, 4, true, cpu->work) == 0x800368E0u)
+            channel_scale = 1.f / ratio;
+    }
 """
+    # Change the X coefficients sent to XF at 800E546C and 800E5474.
+    # Leave the matrices used for picking and the GX shadow untouched.
     load = '    { u32 ea = r[4] + 0x000004%02Xu;'
     coefficient = 'dr_native_float32_bits(f[0].lane[0])'
     for offset in (0x24, 0x28):
@@ -34,25 +40,43 @@ def after_dol(output, profile, options):
             raise ValueError('Changed GX projection register transfer')
         transfer = transfer.replace(coefficient, 'dr_native_float32_bits(f[0].lane[0] * channel_scale)')
         function = left + load % offset + transfer + load % (offset + 4) + right
-    path.write_text(before + body + setup + function + '\n}\n' + after, encoding='utf-8', newline='\n')
+    return setup + function
 
-    # The sprite list has its own 640 by 448 projection. Use the renderer's UI scope
-    # so the clip rectangle moves with the graphics. The original playfield
-    # stays centered for interactive elements, text and the pointing cursor.
-    def centered_scope(aspect):
-        return (f"""    extern float dr_native_ui_view_pixel_aspect(u32, u32);
+
+def display(function):
+    # The two offscreen passes end at 80036738. The final pass draws
+    # backgrounds, then the world, then the foreground including the pointer.
+    # Keep native clipping on both overlay layers so parked sprites stay out
+    # of view. The shared origin preserves the game's original hit targets.
+    setup = """    extern float dr_native_ui_view_pixel_aspect(u32, u32);
     extern u32 dr_native_ui_view_begin(DrNativeCpu*, float, float);
     extern void dr_native_ui_view_end(DrNativeCpu*, u32);
-    const float ratio = dr_native_ui_view_pixel_aspect(640, 480);
-    const u32 view = dr_native_ui_view_begin(cpu, ratio > 1.f ? ({aspect}) : 1.f, 0.f);""",
-                "dr_native_ui_view_end(cpu, view);")
+    u32 channel_view = UINT32_MAX;
+"""
+    begin = """
+    {
+        const float ratio = dr_native_ui_view_pixel_aspect(640, 480);
+        if (ratio > 1.f) channel_view = dr_native_ui_view_begin(cpu, ratio, 0.f);
+    }"""
+    end = """
+    dr_native_ui_view_end(cpu, channel_view);
+    channel_view = UINT32_MAX;"""
+    for pc, action in (('8003674C', begin), ('800368D4', end),
+                       ('80036978', begin), ('80036C64', end)):
+        label = f'loc_{pc}: ;'
+        if function.count(label) != 1:
+            raise ValueError('Changed display pass at ' + pc)
+        function = function.replace(label, label + action)
+    return setup + function
 
+
+def after_dol(output, profile, options):
+    edit_body(output, '800E53F4', projection)
+    edit_body(output, '800359C4', display)
+    # The solid fade uses the whole display, including the margins.
     wrap_bodies(output, {
-        '0x800A1984': centered_scope('ratio'),
-        # Keep a TV program proportional when shown directly. The draw into
-        # the smaller TV texture (r6 = width) must retain all its source pixels.
-        '0x80027A58': centered_scope('cpu->gpr[6] < 640u ? 1.f : ratio'),
-        # The game sizes transition quads from the original camera bounds.
-        # Undo the horizontal correction for this solid cover alone.
-        '0x800AC3B4': centered_scope('1.f / ratio'),
+        '0x800AC3B4': ("""    extern u32 dr_native_ui_view_begin(DrNativeCpu*, float, float);
+    extern void dr_native_ui_view_end(DrNativeCpu*, u32);
+    const u32 cover = dr_native_ui_view_begin(cpu, 1.f, 0.f);""",
+                       "dr_native_ui_view_end(cpu, cover);"),
     })
