@@ -1,0 +1,11 @@
+/build/
+/dist/
+/runtime/generated/
+__pycache__/
+*.iso
+*.gcm
+*.gcz
+*.ciso
+*.dol
+*.raw
+*.bin
