@@ -1,5 +1,5 @@
 {
-  "name": "Pok\u00e9mon Channel",
+  "name": "Pokemon Channel",
   "disc_id": "GPAE01",
   "revision": 0,
   "disc_number": 0,
@@ -12,6 +12,29 @@
     "executable": "PokemonChannel",
     "profile_name": "PokemonChannel",
     "players": 1,
+    "mouse_sensitivity": 200,
+    "mouse_help": "Use Keyboard on Player 1. Click the game to capture the pointer. Left-click confirms, right-click goes back and Shift slows movement. Esc releases the mouse.",
+    "mouse_actions": {
+      "up": {"label": "Move up", "group": "Movement", "bindings": "key:26,key:82"},
+      "down": {"label": "Move down", "group": "Movement", "bindings": "key:22,key:81"},
+      "left": {"label": "Move left", "group": "Movement", "bindings": "key:4,key:80"},
+      "right": {"label": "Move right", "group": "Movement", "bindings": "key:7,key:79"},
+      "a": {"label": "Confirm / paint", "group": "Buttons", "bindings": "mouse:1,key:44"},
+      "b": {"label": "Back", "group": "Buttons", "bindings": "mouse:3,key:42"},
+      "x": {"label": "X / palette", "group": "Buttons", "bindings": "key:27"},
+      "y": {"label": "Y", "group": "Buttons", "bindings": "key:28"},
+      "z": {"label": "Z", "group": "Buttons", "bindings": "key:29,mouse:2"},
+      "start": {"label": "Start", "group": "Buttons", "bindings": "key:40"},
+      "l": {"label": "L", "group": "Triggers", "bindings": "key:20"},
+      "r": {"label": "R", "group": "Triggers", "bindings": "key:8"},
+      "soft-l": {"label": "Light L", "group": "Triggers", "bindings": "none"},
+      "soft-r": {"label": "Light R", "group": "Triggers", "bindings": "none"},
+      "confirm": {"label": "Confirm", "group": "Menus", "bindings": "key:44,mouse:1"},
+      "cancel": {"label": "Back", "group": "Menus", "bindings": "key:42,mouse:3"},
+      "aim-modifier": {"label": "Precision pointing", "group": "Movement", "bindings": "key:225,key:229"}
+    },
+    "cover_url": "https://art.gametdb.com/wii/cover/US/GPAE01.png",
+    "cover_sha256": "3825772fdaa69d20eaa8485b7fbda1d50296f5c697994b59e272db0f97324660",
     "native_fps": 60,
     "internal_scale": 2,
     "interpolation_fps": 120,
@@ -20,7 +43,39 @@
   },
   "build": {
     "recipe": "function-native",
+    "gba_link": {
+      "ports": 2,
+      "accessory_port": 2,
+      "cartridge": "e-reader",
+      "code_end": "0x0804ACC4",
+      "reader_download": {
+        "file": "en/thumbcode/e_yukimi_phiii.bin",
+        "sha256": "4404d4584bf5a911594c6b489cd45e57b66a59272c3e71d5cb5ece14ecb33c8b",
+        "code_size": "0x10A0",
+        "thumb_entries": ["0xC", "0x588", "0x5B8", "0x61C", "0x664", "0x994", "0xC34", "0xDAC", "0xE28", "0xEC8", "0xF34", "0xF6C", "0xFA4", "0xFE4", "0xFE8", "0x103C"]
+      },
+      "iwram_arm_overlays": [
+        ["0x08704228", "0x087099DC"],
+        ["0x087099DC", "0x08710064"],
+        ["0x08710064", "0x08714224"]
+      ],
+      "thumb_callbacks": [
+        ["0x0804CBA0", "0x0804CE78"],
+        ["0x083B54C8", "0x083B5640"],
+        ["0x083B6340", "0x083B64AC"],
+        ["0x085EBBC0", "0x085EBDA4"],
+        ["0x085EC974", "0x085EC9F8"],
+        ["0x085EE9F4", "0x085EF0A8"],
+        ["0x085F2950", "0x085F33B0"],
+        ["0x085F3BD4", "0x085F3BDC"],
+        ["0x08703718", "0x08703724"],
+        ["0x08703E5C", "0x08704228"],
+        ["0x08707C4C", "0x0870802C"]
+      ],
+      "sha256": "72bf37f887e896add1342bf95a7cfe3494a689199f878e5e1aa3072639b1b948"
+    },
     "hooks": "runtime/hooks.py",
+    "sources": {"DR_NATIVE_KEYBOARD_MOUSE_SOURCE": "runtime/pointer.c"},
     "selections": {
       "firmware_cpu": "module"
     },

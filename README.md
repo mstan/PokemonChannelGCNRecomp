@@ -1,38 +1,162 @@
-# Pokémon Channel
+# Pokemon Channel
 
-This GCNLLR title profile supports the USA GameCube disc (GPAE01, revision 0)
-with one GameCube controller. Use the original disc image and GameCube IPL.
-Keep the original disc unchanged. Native saves belong to the selected profile.
+[Download for Windows x64](https://github.com/mstan/PokemonChannelGCNRecomp/releases/latest) · [Controls](#controls) · [Display](#display) · [e-Reader](#e-reader)
 
-## Display options
+Watch TV with Pikachu, explore the room with a mouse or controller, and bring
+scanned cards into Smeargle Paint. This native Windows version of the U.S.
+GameCube game supports widescreen, higher internal resolutions and smoother
+motion through frame interpolation.
 
-In Mods, choose **Fit to screen** or a fixed 16:9, 21:9 or 32:9 frame.
-Switch Widescreen off for the original framing. The 3D camera shows more
-at the sides. Interactive overlays and the pointer share a centered play
-area so the original controls still target the displayed buttons. TV
-programs keep their original proportions.
+![Pikachu in the room with Lapras and Snorlax](docs/images/welcome.png)
 
-Internal resolution starts at 2× and can be changed from 1× to 4×.
-The 120 fps presentation option adds intermediate frames. Select the
-native rate to disable interpolation. The game still controls the timing
-of the room, menus and TV programs.
+## Start playing
 
-## Developer build
+1. Download the Windows ZIP, extract the entire folder and run **PokemonChannel.exe**.
+2. Choose your **U.S. Pokemon Channel disc image** (GPAE01, revision 0) and
+   **GameCube IPL** (`ipl.bin`) in the launcher.
+3. On **Player 1**, select your controller or keyboard. Leave **Player 2**
+   set to **None** for regular play. Select **Play**.
 
-Initialize the submodules recursively. From this directory, use the shared
-engine tools with local paths outside the source tree.
+The game uses GameCube memory cards for progress. Keep your memory card
+files when moving to a new PC. The disc, IPL, optional reader cartridge and
+cards are supplied separately by the player.
+
+## Controls
+
+For a gamepad, use **Player 1 → Configure** to change bindings.
+For mouse controls, select **Keyboard** on Player 1, enable **Mouse + Keyboard**
+in **Mods**, then click inside the game to capture the mouse.
+
+| Action | Mouse and keyboard defaults |
+| --- | --- |
+| Point | Move the mouse |
+| Confirm or paint | Left click or Space |
+| Go back | Right click or Backspace |
+| Make fine adjustments | Hold Shift while pointing |
+| Open the paint palette | X |
+| Start | Enter |
+| Release the pointer and open mouse settings | Esc |
+
+Sensitivity starts at **200%**. The pointer stays captured while scenes
+change, even when the game hides its hand cursor. Switch windows with
+Alt+Tab or press Esc to use the desktop pointer again.
+
+## Display
+
+Open **Mods** to change these settings.
+
+- **Widescreen** defaults to **Fit to screen**. You can also lock the view
+  to **16:9**, **21:9** or **32:9**, or turn widescreen off for **4:3**.
+  The 3D camera shows more of the room at the sides. Menus and the pointer
+  keep their alignment, and full-screen movies retain their original framing.
+- **GameCube internal resolution** starts at **2×**. Choose **1×** for
+  native rendering or increase it up to **4×** for sharper 3D scenes.
+- **GameCube frame interpolation** starts at **120 fps**. It adds frames
+  between game updates without changing game speed. Turn it off for the
+  original cadence.
+
+The same camera position at three widths. Follow the edges of the bed and
+bookshelf as the view expands.
+
+<p align="center">
+  <strong>4:3 · Original</strong><br>
+  <img src="docs/images/room-4-3.png" width="480" alt="Original view of Pikachu watching TV beside Gengar"><br><br>
+  <strong>16:9 · Widescreen</strong><br>
+  <img src="docs/images/room-16-9.png" width="640" alt="Widescreen view showing the edge of the bed and the display shelves"><br><br>
+  <strong>21:9 · Ultrawide</strong><br>
+  <img src="docs/images/room-21-9.png" width="840" alt="Ultrawide view showing the bed, bookcase and Lapras">
+</p>
+
+## e-Reader
+
+The optional handheld opens in its own window. Pokemon Channel sends its
+card-reading program over a virtual cable on socket 2. The **U.S. e-Reader
+cartridge** runs the handheld menu, receives the program and saves it for
+next time. No physical cable or second gamepad is needed.
+
+### Set up the handheld
+
+On **Player 2**, set **Type** to **e-Reader** and choose your U.S. cartridge
+as a `.gba` or a ZIP containing one `.gba`. Select **Keyboard** or a separate
+gamepad under **Input**. **Configure** changes the handheld bindings.
+
+When sharing a keyboard, click the window you want to control. On the
+handheld, use the arrow keys to move, **Z** for A, **X** for B, **Enter**
+for Start and **Backspace** for Select. The handheld starts with the game.
+
+### Connect to the TV
+
+Press **Z** at the reader title screen. **Skip the highlighted Scan Card
+option.** It opens the standalone scanner and cannot send a card to
+Pokemon Channel. Choose the route that matches the handheld menu.
+
+| First use | Program already saved |
+| --- | --- |
+| Choose **Communication → To Nintendo GameCube**. Wait at the prompt to press A. | Choose **Access saved data**. From the top of the menu, press **Down twice**, then **Z**. Wait for **Transmission standing by**. |
+| On the TV open **Options → e-Reader**. Answer **Yes** to “Are you ready?” and **No** when asked if the program is saved. | On the TV open **Options → e-Reader**. Answer **Yes** to both questions. |
+| When prompted, press **Z** on the reader and confirm on the TV. Keep both windows open while the program saves. | Advance the TV prompts until the reader is ready to scan. |
+
+| Saved program | Waiting for the TV | Start scanning here |
+| :---: | :---: | :---: |
+| ![Access saved data highlighted](docs/images/reader-menu.png) | ![Transmission standing by](docs/images/reader-standby.png) | ![Ready to scan a card](docs/images/reader-ready.png) |
+
+### Scan a card
+
+1. Wait for **Ready to scan a card!** in the handheld. Press **Esc → Card →
+   Choose card** or use **Card** in the Windows menu bar. Choose one card
+   ZIP containing both numbered `.raw` strips, or select either strip with
+   its matching file beside it. A whole collection ZIP will not work.
+2. Press **F5** once for the first strip. When the handheld says **Scan the
+   other Dot Code**, press **F5** again. **F7** resets the strip counter.
+3. For a previously used card, **Recent cards** remembers the last five.
+   Selecting one when ready scans one strip immediately. Wait for the
+   second prompt before pressing **F5**.
+
+| Second strip | Pattern received on the TV |
+| :---: | :---: |
+| ![Reader requesting the other dot code](docs/images/reader-second-strip.png) | ![TV confirming new paint patterns](docs/images/pattern-received.png) |
+
+**Try two cards in one visit.** Scan **Poke A La Card** first to add paint
+patterns. Choose **Yes** to scan another card, then scan a line-art card.
+Smeargle Paint opens the drawing. Hold **X** to choose a tool and press
+**Start** to leave the canvas. On a new game, save a regular painting
+before saving a scanned one.
+
+| The Pikachu Star | The Kyogre Constellation |
+| :---: | :---: |
+| ![The Pikachu Star in Smeargle Paint](docs/images/pikachu-star.png) | ![Kyogre with a patterned background from Poke A La Card](docs/images/kyogre-pattern.png) |
+| Line art ready to color | Line art with a Poke A La Card background |
+
+**Seeing “This Dot Code can only be used with Pokemon Channel”?** Press
+**Z** to dismiss the warning. Press **X** to leave the standalone scanner.
+Return to **Access saved data** and reconnect from the TV. Wait for the
+scan prompt and press **F7** before trying the first strip again.
+
+Closing the handheld disconnects it for the session. To play without it
+next time, set Player 2 to **None**. The saved reader program is separate
+from your GameCube memory card.
+
+<details>
+<summary>Build from source</summary>
+
+Initialize the submodules recursively. The developer build requires the
+U.S. e-Reader cartridge to compile handheld support. Choose work and cache
+directories outside the repository.
 
 ```powershell
 git submodule update --init --recursive
+$env:GCNLLR_GBA_ROM = "D:/Cartridges/e-Reader (USA).zip"
 python gcnllr/tools/title.py --title title.json build --disc "D:/Discs/Pokemon Channel (USA).iso" --bios D:/GameCube/bios --work-root D:/Build/PokemonChannel --cache D:/Build/gcn-cache --quality release
 ```
 
-Open `launcher/PokemonChannel.exe` in the work directory. Select the disc
-and IPL in the launcher and choose Play. The engine derives the native
-function map from the verified original executable. The title supplies
-the controller read entry, the context save call in the scheduler and the
-return from the context restore routine. No external symbol map is required.
+Run `launcher/PokemonChannel.exe` in the work directory.
 
-The disc, firmware, generated code and player data stay out of this repository.
-The original title profile is MIT licensed. The engine and third-party
-components retain their own licenses.
+</details>
+
+## Credits
+
+Built with [GCNLLR](https://github.com/mstan/gcnllr). The U.S. cover comes
+from [GameTDB](https://www.gametdb.com/Wii/GPAE01). The original title
+profile is MIT licensed. The engine and third-party components retain their
+own licenses. Game screenshots illustrate gameplay and belong to their
+respective rights holders.
