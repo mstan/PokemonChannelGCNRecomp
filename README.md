@@ -12,13 +12,13 @@ motion through frame interpolation.
 ## Start playing
 
 1. Download the Windows ZIP, extract the entire folder and run **PokemonChannel.exe**.
-2. Choose your **U.S. Pokemon Channel disc image** (GPAE01, revision 0) and
-   **GameCube IPL** (`ipl.bin`) in the launcher.
+2. Choose your **U.S. Pokemon Channel disc image** (GPAE01, revision 0).
+   Builds from this revision need no `ipl.bin`. Older downloads may still ask for it.
 3. On **Player 1**, select your controller or keyboard. Leave **Player 2**
    set to **None** for regular play. Select **Play**.
 
 The game uses GameCube memory cards for progress. Keep your memory card
-files when moving to a new PC. The disc, IPL, optional reader cartridge and
+files when moving to a new PC. The disc, optional reader cartridge and
 cards are supplied separately by the player.
 
 ## Controls
@@ -146,7 +146,7 @@ directories outside the repository.
 ```powershell
 git submodule update --init --recursive
 $env:GCNLLR_GBA_ROM = "D:/Cartridges/e-Reader (USA).zip"
-python gcnllr/tools/title.py --title title.json build --disc "D:/Discs/Pokemon Channel (USA).iso" --bios D:/GameCube/bios --work-root D:/Build/PokemonChannel --cache D:/Build/gcn-cache --quality release
+python gcnllr/tools/title.py --title title.json build --disc "D:/Discs/Pokemon Channel (USA).iso" --work-root D:/Build/PokemonChannel --cache D:/Build/gcn-cache --quality release
 ```
 
 Run `launcher/PokemonChannel.exe` in the work directory.
