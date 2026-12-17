@@ -143,6 +143,9 @@ Initialize the submodules recursively. The developer build requires the
 U.S. e-Reader cartridge to compile handheld support. Choose work and cache
 directories outside the repository.
 
+Install stable Rust and Cargo on the developer machine for the engine's pinned
+compression library. Players need no Rust installation.
+
 ```powershell
 git submodule update --init --recursive
 $env:GCNLLR_GBA_ROM = "D:/Cartridges/e-Reader (USA).zip"
