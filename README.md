@@ -1,6 +1,13 @@
-# Pokemon Channel
+# Pokémon Channel
 
-[Download for Windows x64](https://github.com/mstan/PokemonChannelGCNRecomp/releases/latest) · [Controls](#controls) · [Display](#display) · [e-Reader](#e-reader)
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been tested from start to finish.
+>
+> We’re sharing the source to show what [gcnllr](https://github.com/mstan/gcnllr) can do and find early playtesters. Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
+
+[Controls](#controls) · [Display](#display) · [e-Reader](#e-reader)
 
 Watch TV with Pikachu, explore the room with a mouse or controller, and bring
 scanned cards into Smeargle Paint. This native Windows version of the U.S.
@@ -11,9 +18,9 @@ motion through frame interpolation.
 
 ## Start playing
 
-1. Download the Windows ZIP, extract the entire folder and run **PokemonChannel.exe**.
+1. Extract your playtest ZIP and run **PokemonChannel.exe**.
 2. Choose your **U.S. Pokemon Channel disc image** (GPAE01, revision 0).
-   Builds from this revision need no `ipl.bin`. Older downloads may still ask for it.
+   Builds from this revision need no `ipl.bin`. Older playtest builds may still ask for it.
 3. On **Player 1**, select your controller or keyboard. Leave **Player 2**
    set to **None** for regular play. Select **Play**.
 
@@ -163,3 +170,13 @@ from [GameTDB](https://www.gametdb.com/Wii/GPAE01). The original title
 profile is MIT licensed. The engine and third-party components retain their
 own licenses. Game screenshots illustrate gameplay and belong to their
 respective rights holders.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
